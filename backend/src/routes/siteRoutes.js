@@ -1,0 +1,12 @@
+const express = require('express');
+const asyncHandler = require('../utils/asyncHandler');
+const { requireAuth } = require('../middleware/auth');
+const requireAdmin = require('../middleware/admin');
+const controller = require('../controllers/siteController');
+const router = express.Router();
+router.get('/sites', asyncHandler(controller.listSites));
+router.get('/capacity', asyncHandler(controller.listCapacity));
+router.get('/admin/capacity', requireAuth, requireAdmin, asyncHandler(controller.listCapacity));
+router.post('/admin/sites', requireAuth, requireAdmin, asyncHandler(controller.createSite));
+router.post('/admin/slots', requireAuth, requireAdmin, asyncHandler(controller.createSlot));
+module.exports = router;
